@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plataforma P2P Cripto — Apresentação Investidor</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700;800&family=Syne:wght@400;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0E0E; --surface:rgba(22,22,22,0.75); --surface2:rgba(28,28,28,0.80);
+  --border:rgba(80,80,80,0.35); --accent:#F7931A; --accent2:#FF9F0A;
+  --accent3:#FFB340; --accent4:#FF6B00; --text:#F5F5F7; --muted:#98989D; --danger:#FF453A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#080808;color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* COINS */
+.coins-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.btc-coin{position:absolute;}
+@keyframes coinFloat{0%{transform:translateY(110vh);opacity:0;}5%{opacity:1;}95%{opacity:0.8;}100%{transform:translateY(-15vh);opacity:0;}}
+@keyframes coinGlow{0%,100%{filter:drop-shadow(0 0 5px rgba(247,147,26,0.55));}50%{filter:drop-shadow(0 0 14px rgba(247,147,26,0.9)) drop-shadow(0 0 28px rgba(255,159,10,0.35));}}
+
+/* HERO */
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:80px 24px 60px;z-index:1;min-height:100vh;}
+.hero-inner{position:relative;z-index:2;max-width:800px;width:100%;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(247,147,26,0.12);border:1px solid rgba(247,147,26,0.4);border-radius:100px;padding:6px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:28px;backdrop-filter:blur(8px);}
+.badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;}
+h1{font-family:'JetBrains Mono',monospace;font-size:clamp(28px,4.8vw,54px);font-weight:800;line-height:1.12;letter-spacing:-0.03em;margin-bottom:20px;text-shadow:0 0 80px rgba(247,147,26,0.15);}
+h1 span{color:var(--accent);}
+.cursor{display:inline-block;width:3px;height:0.9em;background:var(--accent);margin-left:4px;animation:blink 1s step-end infinite;vertical-align:middle;}
+.subtitle{color:var(--muted);font-size:15px;font-family:'JetBrains Mono',monospace;margin-bottom:28px;}
+.hero-icons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;}
+.hero-icon-card{display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(36,36,36,0.7);border:1px solid rgba(247,147,26,0.18);border-radius:16px;padding:18px 22px;backdrop-filter:blur(12px);transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;}
+.hero-icon-card:hover{transform:translateY(-6px) scale(1.04);border-color:rgba(247,147,26,0.5);box-shadow:0 16px 40px rgba(247,147,26,0.12);}
+.ic-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;}
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:24px;}
+.scroll-hint span{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;}
+.arrow{width:18px;height:18px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);animation:bounce 2s infinite;}
+
+/* SECTION LABELS */
+.section-label-wrap{display:block;width:100%;padding:48px 0 16px;}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:rgba(247,147,26,0.12);border:1px solid rgba(247,147,26,0.4);border-radius:100px;padding:6px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;font-weight:700;backdrop-filter:blur(8px);}
+.section-label::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;}
+@media(max-width:480px){.section-label-wrap{padding:32px 0 12px;}.section-label{font-size:9px;}}
+
+/* CONTAINER */
+.container{max-width:960px;margin:0 auto;padding:20px 24px 60px;position:relative;z-index:1;}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:0;backdrop-filter:blur(16px);}
+
+/* PITCH GRID */
+.pitch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px;}
+.pitch-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.pitch-card .ttl{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.pitch-card .dsc{font-size:12px;color:var(--muted);line-height:1.6;}
+@media(min-width:768px){.pitch-grid{grid-template-columns:repeat(4,1fr);}}
+
+/* REV CARDS */
+.rev-card{display:grid;grid-template-columns:38px 1fr auto;align-items:start;gap:16px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.em{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex-shrink:0;}
+.rtitle{font-size:14px;font-weight:700;margin-bottom:4px;}
+.rdesc{font-size:12px;color:var(--muted);line-height:1.6;}
+.rpct{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;white-space:nowrap;padding-top:2px;}
+
+/* FACT GRID */
+.fact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+@media(min-width:768px){.fact-grid{grid-template-columns:repeat(4,1fr);}}
+.fact-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:3px solid var(--accent);}
+.ftitle{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px;}
+.fdesc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column;gap:0;}
+.flow-step{display:grid;grid-template-columns:56px 1fr;gap:0;}
+.flow-line{display:flex;flex-direction:column;align-items:center;}
+.step-num{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;flex-shrink:0;}
+.connector{flex:1;width:2px;background:var(--border);margin:4px 0;min-height:16px;}
+.flow-content{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px;}
+.flow-content h3{font-size:16px;font-weight:700;margin-bottom:6px;}
+.flow-content p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:8px;}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 10px;border-radius:6px;}
+.bg-green{background:rgba(52,199,89,0.12);color:#34C759;border:1px solid rgba(52,199,89,0.3);}
+.bg-orange{background:rgba(247,147,26,0.12);color:var(--accent);border:1px solid rgba(247,147,26,0.3);}
+.bg-blue{background:rgba(0,122,255,0.12);color:#0A84FF;border:1px solid rgba(0,122,255,0.3);}
+.bg-purple{background:rgba(175,82,222,0.12);color:#BF5AF2;border:1px solid rgba(175,82,222,0.3);}
+.bg-red{background:rgba(255,69,58,0.12);color:var(--danger);border:1px solid rgba(255,69,58,0.3);}
+.border-green{border-color:rgba(52,199,89,0.3);}
+.border-orange{border-color:rgba(247,147,26,0.3);}
+.border-blue{border-color:rgba(0,122,255,0.3);}
+.border-purple{border-color:rgba(175,82,222,0.3);}
+
+/* MODULES */
+.modules{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(min-width:768px){.modules{grid-template-columns:repeat(3,1fr);}}
+.module{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.module h3{font-size:15px;font-weight:700;margin-bottom:6px;}
+.module p{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* STACK */
+.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(min-width:768px){.stack-grid{grid-template-columns:repeat(4,1fr);}}
+.stack-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.tool{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px;}
+.tool-desc{font-size:11px;color:var(--muted);}
+
+/* WALLETS */
+.wallet-structure{background:var(--surface);border:1px solid rgba(247,147,26,0.15);border-radius:16px;padding:24px;backdrop-filter:blur(16px);}
+.wallet-bars{display:flex;flex-direction:column;gap:14px;margin-top:20px;}
+.wallet-bar{display:grid;grid-template-columns:110px 1fr 60px;align-items:center;gap:14px;}
+.wallet-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;}
+.bar-track{height:28px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden;}
+.bar-fill{height:100%;width:0%;border-radius:8px;display:flex;align-items:center;padding-left:12px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;transition:width 1.5s cubic-bezier(.4,0,.2,1);}
+.bar-pct{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;text-align:right;}
+.c-green{color:#34C759;}.c-orange{color:var(--accent);}.c-blue{color:#0A84FF;}
+
+/* ROADMAP */
+.roadmap{display:grid;grid-template-columns:1fr;gap:14px;}
+@media(min-width:768px){.roadmap{grid-template-columns:repeat(3,1fr);}}
+.phase{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:22px;}
+.phase.p1{border-top:3px solid var(--accent);}
+.phase.p2{border-top:3px solid var(--accent2);}
+.phase.p3{border-top:3px solid var(--accent3);}
+.phase-num{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;}
+.phase h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+.phase-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:12px;}
+.phase ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+.phase ul li{font-size:12px;color:var(--muted);line-height:1.5;display:flex;gap:8px;align-items:flex-start;}
+.phase ul li::before{content:'→';color:var(--accent);flex-shrink:0;}
+
+/* LIVE DASHBOARD */
+.live-dashboard{background:#0e0e0e;border:1px solid rgba(247,147,26,0.15);border-radius:16px;overflow:hidden;}
+
+/* ARB */
+.arb-flow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;}
+@media(min-width:600px){.arb-flow{grid-template-columns:repeat(4,1fr);}}
+.arb-step{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+.ast{margin-bottom:8px;display:flex;justify-content:center;}
+.albl{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--accent);letter-spacing:2px;margin-bottom:6px;}
+.adesc{font-size:11px;color:var(--muted);line-height:1.5;}
+.arb-example{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.arb-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;text-align:center;flex:1;min-width:130px;}
+.arb-sep{font-size:24px;color:var(--muted);}
+.alabel{font-size:11px;color:var(--muted);margin-bottom:6px;font-family:'JetBrains Mono',monospace;}
+.aprice{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.aaction{font-size:11px;margin-top:4px;font-family:'JetBrains Mono',monospace;}
+
+/* ANIMATIONS */
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(3px,3px)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+/* ── iPhone 17 / 16 (393px) ── */
+@media(max-width:480px){
+  h1{font-size:clamp(22px,7vw,32px);}
+  .hero{padding:56px 16px 36px;min-height:100svh;padding-top:env(safe-area-inset-top, 56px);}
+  .hero-icons{gap:7px;flex-wrap:wrap;justify-content:center;}
+  .hero-icon-card{padding:10px 12px;border-radius:12px;}
+  .hero-icon-card img,.hero-icon-card svg{width:28px;height:28px;}
+  .ic-lbl{font-size:9px;}
+  .container{padding:14px 14px 48px;}
+  .card{padding:16px;}
+  .section-label-wrap{padding:28px 0 10px;}
+  .section-label{font-size:9px;padding:5px 14px;}
+
+  /* PITCH */
+  .pitch-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .pitch-card{padding:14px 10px;}
+
+  /* REV CARDS */
+  .rev-card{grid-template-columns:30px 1fr;gap:10px;}
+  .rpct{display:none;}
+
+  /* FACT GRID */
+  .fact-grid{grid-template-columns:1fr 1fr;}
+
+  /* FLOW */
+  .flow-step{grid-template-columns:40px 1fr;}
+  .step-num{width:36px;height:36px;font-size:12px;}
+  .flow-content{padding:12px 14px;}
+  .flow-content h3{font-size:14px;}
+  .flow-content p{font-size:12px;}
+  .tag{font-size:9px;padding:2px 8px;}
+
+  /* MODULES */
+  .modules{grid-template-columns:1fr 1fr;}
+  .module{padding:14px;}
+  .module h3{font-size:13px;}
+  .module p{font-size:11px;}
+
+  /* STACK */
+  .stack-grid{grid-template-columns:1fr 1fr;}
+  .stack-card{padding:12px;}
+  .tool{font-size:11px;}
+  .tool-desc{font-size:10px;}
+
+  /* WALLET */
+  .wallet-bar{grid-template-columns:76px 1fr 40px;}
+  .wallet-label{font-size:10px;}
+  .bar-pct{font-size:11px;}
+
+  /* ROADMAP */
+  .roadmap{grid-template-columns:1fr;}
+  .phase{padding:16px;}
+
+  /* ARB */
+  .arb-flow{grid-template-columns:1fr 1fr;}
+  .arb-box{min-width:100px;padding:12px;}
+  .aprice{font-size:14px;}
+
+  /* LIVE DASHBOARD */
+  .live-dashboard > div:nth-child(2){grid-template-columns:1fr !important;}
+  .live-dashboard > div:nth-child(2) > div:first-child{border-right:none;border-bottom:1px solid rgba(255,255,255,0.05);min-width:unset;}
+  .live-dashboard > div:nth-child(2) > div:last-child{grid-template-columns:1fr 1fr;}
+
+  /* VIP PLANS */
+  .vip-plans{grid-template-columns:1fr !important;}
+
+  /* PROJEÇÃO TABLE */
+  .proj-table{font-size:11px;}
+}
+
+/* ── Tablet (768px) ── */
+@media(max-width:768px){
+  .container{padding:16px 18px 52px;}
+  .hero{padding:72px 20px 48px;}
+  h1{font-size:clamp(26px,5vw,42px);}
+  .pitch-grid{grid-template-columns:1fr 1fr;}
+  .fact-grid{grid-template-columns:1fr 1fr;}
+  .modules{grid-template-columns:1fr 1fr;}
+  .stack-grid{grid-template-columns:1fr 1fr;}
+  .roadmap{grid-template-columns:1fr 1fr;}
+  .arb-flow{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){.vip-plans{grid-template-columns:1fr !important;}.proj-table{font-size:11px;}.dash-client-row{grid-template-columns:1fr !important;}.dash-client-row>div:first-child{border-right:none !important;border-bottom:1px solid rgba(255,255,255,0.05);}.dash-client-row>div:last-child{grid-template-columns:1fr 1fr !important;}}
+</style>
+</head>
+<body>
+
+<!-- BTC COINS -->
+<div class="coins-bg">
+  <div class="btc-coin" style="left:2.8%;animation:coinFloat 18s -0.0s linear infinite;">
+    <svg viewBox="0 0 48 48" width="22" height="22" xmlns="http://www.w3.org/2000/svg" style="opacity:0.22;animation:coinGlow 2s 1.9s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:8.3%;animation:coinFloat 22s -1.2s linear infinite;">
+    <svg viewBox="0 0 48 48" width="28" height="28" xmlns="http://www.w3.org/2000/svg" style="opacity:0.30;animation:coinGlow 3s 0.1s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:13.9%;animation:coinFloat 26s -2.9s linear infinite;">
+    <svg viewBox="0 0 48 48" width="18" height="18" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18;animation:coinGlow 4s 0.8s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:19.4%;animation:coinFloat 20s -3.3s linear infinite;">
+    <svg viewBox="0 0 48 48" width="34" height="34" xmlns="http://www.w3.org/2000/svg" style="opacity:0.32;animation:coinGlow 2s 0.7s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:25.0%;animation:coinFloat 24s -5.3s linear infinite;">
+    <svg viewBox="0 0 48 48" width="24" height="24" xmlns="http://www.w3.org/2000/svg" style="opacity:0.25;animation:coinGlow 3s 2.2s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:30.6%;animation:coinFloat 28s -7.8s linear infinite;">
+    <svg viewBox="0 0 48 48" width="20" height="20" xmlns="http://www.w3.org/2000/svg" style="opacity:0.20;animation:coinGlow 4s 2.0s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:36.1%;animation:coinFloat 16s -5.3s linear infinite;">
+    <svg viewBox="0 0 48 48" width="30" height="30" xmlns="http://www.w3.org/2000/svg" style="opacity:0.32;animation:coinGlow 2s 2.7s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:41.7%;animation:coinFloat 30s -11.7s linear infinite;">
+    <svg viewBox="0 0 48 48" width="16" height="16" xmlns="http://www.w3.org/2000/svg" style="opacity:0.16;animation:coinGlow 3s 0.3s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:47.2%;animation:coinFloat 19s -8.4s linear infinite;">
+    <svg viewBox="0 0 48 48" width="26" height="26" xmlns="http://www.w3.org/2000/svg" style="opacity:0.26;animation:coinGlow 4s 1.3s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:52.8%;animation:coinFloat 23s -11.5s linear infinite;">
+    <svg viewBox="0 0 48 48" width="22" height="22" xmlns="http://www.w3.org/2000/svg" style="opacity:0.22;animation:coinGlow 2s 0.1s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:58.3%;animation:coinFloat 27s -15.0s linear infinite;">
+    <svg viewBox="0 0 48 48" width="32" height="32" xmlns="http://www.w3.org/2000/svg" style="opacity:0.30;animation:coinGlow 3s 0.7s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:63.9%;animation:coinFloat 21s -12.8s linear infinite;">
+    <svg viewBox="0 0 48 48" width="18" height="18" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18;animation:coinGlow 4s 1.5s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:69.4%;animation:coinFloat 25s -16.7s linear infinite;">
+    <svg viewBox="0 0 48 48" width="24" height="24" xmlns="http://www.w3.org/2000/svg" style="opacity:0.24;animation:coinGlow 2s 0.1s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:75.0%;animation:coinFloat 17s -12.3s linear infinite;">
+    <svg viewBox="0 0 48 48" width="20" height="20" xmlns="http://www.w3.org/2000/svg" style="opacity:0.20;animation:coinGlow 3s 0.6s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:80.6%;animation:coinFloat 29s -22.6s linear infinite;">
+    <svg viewBox="0 0 48 48" width="28" height="28" xmlns="http://www.w3.org/2000/svg" style="opacity:0.28;animation:coinGlow 4s 1.9s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:86.1%;animation:coinFloat 22s -18.3s linear infinite;">
+    <svg viewBox="0 0 48 48" width="16" height="16" xmlns="http://www.w3.org/2000/svg" style="opacity:0.15;animation:coinGlow 2s 1.6s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:91.7%;animation:coinFloat 20s -17.8s linear infinite;">
+    <svg viewBox="0 0 48 48" width="22" height="22" xmlns="http://www.w3.org/2000/svg" style="opacity:0.22;animation:coinGlow 3s 0.7s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+  <div class="btc-coin" style="left:97.2%;animation:coinFloat 26s -24.6s linear infinite;">
+    <svg viewBox="0 0 48 48" width="30" height="30" xmlns="http://www.w3.org/2000/svg" style="opacity:0.30;animation:coinGlow 4s 1.8s ease infinite;">
+      <circle cx="24" cy="24" r="21" fill="#F7931A" opacity="0.12"/>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#F7931A" stroke-width="1.4" opacity="0.7"/>
+      <text x="24" y="31" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="17" font-weight="900" fill="#F7931A" opacity="0.85">₿</text>
+    </svg>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="badge">Apresentação da Estrutura + Fluxo do Sistema — Projeto 2026</div>
+    <h1>Compre <span id="tw">P2P Cripto</span><span class="cursor"></span><br>O futuro do dinheiro,<br>acessível a qualquer pessoa.</h1>
+    <script>
+    (function(){
+      var words=['P2P Cripto','Bitcoin','USDT','Ethereum','Solana'];
+      var wi=0,ci=words[0].length,del=false;
+      var el=document.getElementById('tw');
+      function run(){
+        var w=words[wi];
+        if(!del){el.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(run,1800);return;}}
+        else{el.textContent=w.slice(0,--ci);if(ci===0){del=false;wi=(wi+1)%words.length;}}
+        setTimeout(run,del?55:95);
+      }
+      setTimeout(run,1200);
+    })();
+    </script>
+    <p class="subtitle">PIX → Cripto → Qualquer carteira do mundo. Simples assim.</p>
+    <div class="hero-icons">
+      <div class="hero-icon-card">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KDTwhLS0gVXBsb2FkZWQgdG86IFNWRyBSZXBvLCB3d3cuc3ZncmVwby5jb20sIEdlbmVyYXRvcjogU1ZHIFJlcG8gTWl4ZXIgVG9vbHMgLS0+Cjxzdmcgd2lkdGg9IjgwMHB4IiBoZWlnaHQ9IjgwMHB4IiB2aWV3Qm94PSIwIDAgMzIgMzIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+Cg08ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgoNPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNGNzkzMUEiLz4KDTxwYXRoIGZpbGw9IiNGRkYiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTIzLjE4OSAxNC4wMmMuMzE0LTIuMDk2LTEuMjgzLTMuMjIzLTMuNDY1LTMuOTc1bC43MDgtMi44NC0xLjcyOC0uNDMtLjY5IDIuNzY1Yy0uNDU0LS4xMTQtLjkyLS4yMi0xLjM4NS0uMzI2bC42OTUtMi43ODNMMTUuNTk2IDZsLS43MDggMi44MzljLS4zNzYtLjA4Ni0uNzQ2LS4xNy0xLjEwNC0uMjZsLjAwMi0uMDA5LTIuMzg0LS41OTUtLjQ2IDEuODQ2czEuMjgzLjI5NCAxLjI1Ni4zMTJjLjcuMTc1LjgyNi42MzguODA1IDEuMDA2bC0uODA2IDMuMjM1Yy4wNDguMDEyLjExLjAzLjE4LjA1N2wtLjE4My0uMDQ1LTEuMTMgNC41MzJjLS4wODYuMjEyLS4zMDMuNTMxLS43OTMuNDEuMDE4LjAyNS0xLjI1Ni0uMzEzLTEuMjU2LS4zMTNsLS44NTggMS45NzggMi4yNS41NjFjLjQxOC4xMDUuODI4LjIxNSAxLjIzMS4zMThsLS43MTUgMi44NzIgMS43MjcuNDMuNzA4LTIuODRjLjQ3Mi4xMjcuOTMuMjQ1IDEuMzc4LjM1N2wtLjcwNiAyLjgyOCAxLjcyOC40My43MTUtMi44NjZjMi45NDguNTU4IDUuMTY0LjMzMyA2LjA5Ny0yLjMzMy43NTItMi4xNDYtLjAzNy0zLjM4NS0xLjU4OC00LjE5MiAxLjEzLS4yNiAxLjk4LTEuMDAzIDIuMjA3LTIuNTM4em0tMy45NSA1LjUzOGMtLjUzMyAyLjE0Ny00LjE0OC45ODYtNS4zMi42OTVsLjk1LTMuODA1YzEuMTcyLjI5MyA0LjkyOS44NzIgNC4zNyAzLjExem0uNTM1LTUuNTY5Yy0uNDg3IDEuOTUzLTMuNDk1Ljk2LTQuNDcuNzE3bC44Ni0zLjQ1Yy45NzUuMjQzIDQuMTE4LjY5NiAzLjYxIDIuNzMzeiIvPgoNPC9nPgoNPC9zdmc+" width="38" height="38" style="display:block"/>
+        <div class="ic-lbl">Bitcoin</div>
+      </div>
+      <div class="hero-icon-card">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gVXBsb2FkZWQgdG86IFNWRyBSZXBvLCB3d3cuc3ZncmVwby5jb20sIEdlbmVyYXRvcjogU1ZHIFJlcG8gTWl4ZXIgVG9vbHMgLS0+Cjxzdmcgd2lkdGg9IjgwMHB4IiBoZWlnaHQ9IjgwMHB4IiB2aWV3Qm94PSItODAuNSAwIDQxNyA0MTciIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQiPgoJPGc+CgkJPHBvbHlnb24gZmlsbD0iIzM0MzQzNCIgcG9pbnRzPSIxMjcuOTYxMSAwIDEyNS4xNjYxIDkuNSAxMjUuMTY2MSAyODUuMTY4IDEyNy45NjExIDI4Ny45NTggMjU1LjkyMzEgMjEyLjMyIj4KDTwvcG9seWdvbj4KCQk8cG9seWdvbiBmaWxsPSIjOEM4QzhDIiBwb2ludHM9IjEyNy45NjIgMCAwIDIxMi4zMiAxMjcuOTYyIDI4Ny45NTkgMTI3Ljk2MiAxNTQuMTU4Ij4KDTwvcG9seWdvbj4KCQk8cG9seWdvbiBmaWxsPSIjM0MzQzNCIiBwb2ludHM9IjEyNy45NjExIDMxMi4xODY2IDEyNi4zODYxIDMxNC4xMDY2IDEyNi4zODYxIDQxMi4zMDU2IDEyNy45NjExIDQxNi45MDY2IDI1NS45OTkxIDIzNi41ODY2Ij4KDTwvcG9seWdvbj4KCQk8cG9seWdvbiBmaWxsPSIjOEM4QzhDIiBwb2ludHM9IjEyNy45NjIgNDE2LjkwNTIgMTI3Ljk2MiAzMTIuMTg1MiAwIDIzNi41ODUyIj4KDTwvcG9seWdvbj4KCQk8cG9seWdvbiBmaWxsPSIjMTQxNDE0IiBwb2ludHM9IjEyNy45NjExIDI4Ny45NTc3IDI1NS45MjExIDIxMi4zMjA3IDEyNy45NjExIDE1NC4xNTg3Ij4KDTwvcG9seWdvbj4KCQk8cG9seWdvbiBmaWxsPSIjMzkzOTM5IiBwb2ludHM9IjAuMDAwOSAyMTIuMzIwOCAxMjcuOTYwOSAyODcuOTU3OCAxMjcuOTYwOSAxNTQuMTU4OCI+Cg08L3BvbHlnb24+Cgk8L2c+Cjwvc3ZnPg==" width="38" height="38" style="display:block;filter:brightness(2) saturate(0.3) sepia(1) hue-rotate(10deg)"/>
+        <div class="ic-lbl">Ethereum</div>
+      </div>
+      <div class="hero-icon-card">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI0LjAuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCAzOTcuNyAzMTEuNyIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgMzk3LjcgMzExLjc7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDp1cmwoI1NWR0lEXzFfKTt9Cgkuc3Qxe2ZpbGw6dXJsKCNTVkdJRF8yXyk7fQoJLnN0MntmaWxsOnVybCgjU1ZHSURfM18pO30KPC9zdHlsZT4KPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8xXyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIzNjAuODc5MSIgeTE9IjM1MS40NTUzIiB4Mj0iMTQxLjIxMyIgeTI9Ii02OS4yOTM2IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgMzE0KSI+Cgk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBGRkEzIi8+Cgk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojREMxRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02NC42LDIzNy45YzIuNC0yLjQsNS43LTMuOCw5LjItMy44aDMxNy40YzUuOCwwLDguNyw3LDQuNiwxMS4xbC02Mi43LDYyLjdjLTIuNCwyLjQtNS43LDMuOC05LjIsMy44SDYuNQoJYy01LjgsMC04LjctNy00LjYtMTEuMUw2NC42LDIzNy45eiIvPgo8bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzJfIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjI2NC44MjkxIiB5MT0iNDAxLjYwMTQiIHgyPSI0NS4xNjMiIHkyPSItMTkuMTQ3NSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDMxNCkiPgoJPHN0b3AgIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzAwRkZBMyIvPgoJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I0RDMUZGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8cGF0aCBjbGFzcz0ic3QxIiBkPSJNNjQuNiwzLjhDNjcuMSwxLjQsNzAuNCwwLDczLjgsMGgzMTcuNGM1LjgsMCw4LjcsNyw0LjYsMTEuMWwtNjIuNyw2Mi43Yy0yLjQsMi40LTUuNywzLjgtOS4yLDMuOEg2LjUKCWMtNS44LDAtOC43LTctNC42LTExLjFMNjQuNiwzLjh6Ii8+CjxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHSURfM18iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMzEyLjU0ODQiIHkxPSIzNzYuNjg4IiB4Mj0iOTIuODgyMiIgeTI9Ii00NC4wNjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCAzMTQpIj4KCTxzdG9wICBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMEZGQTMiLz4KCTxzdG9wICBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiNEQzFGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPHBhdGggY2xhc3M9InN0MiIgZD0iTTMzMy4xLDEyMC4xYy0yLjQtMi40LTUuNy0zLjgtOS4yLTMuOEg2LjVjLTUuOCwwLTguNyw3LTQuNiwxMS4xbDYyLjcsNjIuN2MyLjQsMi40LDUuNywzLjgsOS4yLDMuOGgzMTcuNAoJYzUuOCwwLDguNy03LDQuNi0xMS4xTDMzMy4xLDEyMC4xeiIvPgo8L3N2Zz4K" width="38" height="38" style="display:block"/>
+        <div class="ic-lbl">Solana</div>
+      </div>
+      <div class="hero-icon-card">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KDTwhLS0gVXBsb2FkZWQgdG86IFNWRyBSZXBvLCB3d3cuc3ZncmVwby5jb20sIEdlbmVyYXRvcjogU1ZHIFJlcG8gTWl4ZXIgVG9vbHMgLS0+Cjxzdmcgd2lkdGg9IjgwMHB4IiBoZWlnaHQ9IjgwMHB4IiB2aWV3Qm94PSIwIDAgMzIgMzIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+Cg08ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgoNPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiMyNkExN0IiLz4KDTxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0xNy45MjIgMTcuMzgzdi0uMDAyYy0uMTEuMDA4LS42NzcuMDQyLTEuOTQyLjA0Mi0xLjAxIDAtMS43MjEtLjAzLTEuOTcxLS4wNDJ2LjAwM2MtMy44ODgtLjE3MS02Ljc5LS44NDgtNi43OS0xLjY1OCAwLS44MDkgMi45MDItMS40ODYgNi43OS0xLjY2djIuNjQ0Yy4yNTQuMDE4Ljk4Mi4wNjEgMS45ODguMDYxIDEuMjA3IDAgMS44MTItLjA1IDEuOTI1LS4wNnYtMi42NDNjMy44OC4xNzMgNi43NzUuODUgNi43NzUgMS42NTggMCAuODEtMi44OTUgMS40ODUtNi43NzUgMS42NTdtMC0zLjU5di0yLjM2Nmg1LjQxNFY3LjgxOUg4LjU5NXYzLjYwOGg1LjQxNHYyLjM2NWMtNC40LjIwMi03LjcwOSAxLjA3NC03LjcwOSAyLjExOCAwIDEuMDQ0IDMuMzA5IDEuOTE1IDcuNzA5IDIuMTE4djcuNTgyaDMuOTEzdi03LjU4NGM0LjM5My0uMjAyIDcuNjk0LTEuMDczIDcuNjk0LTIuMTE2IDAtMS4wNDMtMy4zMDEtMS45MTQtNy42OTQtMi4xMTciLz4KDTwvZz4KDTwvc3ZnPg==" width="38" height="38" style="display:block"/>
+        <div class="ic-lbl">USDT</div>
+      </div>
+      <div class="hero-icon-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSI0OHB4IiBoZWlnaHQ9IjQ4cHgiIGJhc2VQcm9maWxlPSJiYXNpYyI+PHBhdGggZmlsbD0iIzMyQkNBRCIgZD0iTTExLjksMTJoLTAuNjhsOC4wNC04LjA0YzIuNjItMi42MSw2Ljg2LTIuNjEsOS40OCwwTDM2Ljc4LDEySDM2LjFjLTEuNiwwLTMuMTEsMC42Mi00LjI0LDEuNzYJbC02LjgsNi43N2MtMC41OSwwLjU5LTEuNTMsMC41OS0yLjEyLDBsLTYuOC02Ljc3QzE1LjAxLDEyLjYyLDEzLjUsMTIsMTEuOSwxMnoiLz48cGF0aCBmaWxsPSIjMzJCQ0FEIiBkPSJNMzYuMSwzNmgwLjY4bC04LjA0LDguMDRjLTIuNjIsMi42MS02Ljg2LDIuNjEtOS40OCwwTDExLjIyLDM2aDAuNjhjMS42LDAsMy4xMS0wLjYyLDQuMjQtMS43NglsNi44LTYuNzdjMC41OS0wLjU5LDEuNTMtMC41OSwyLjEyLDBsNi44LDYuNzdDMzIuOTksMzUuMzgsMzQuNSwzNiwzNi4xLDM2eiIvPjxwYXRoIGZpbGw9IiMzMkJDQUQiIGQ9Ik00NC4wNCwyOC43NEwzOC43OCwzNEgzNi4xYy0xLjA3LDAtMi4wNy0wLjQyLTIuODMtMS4xN2wtNi44LTYuNzhjLTEuMzYtMS4zNi0zLjU4LTEuMzYtNC45NCwwCWwtNi44LDYuNzhDMTMuOTcsMzMuNTgsMTIuOTcsMzQsMTEuOSwzNEg5LjIybC01LjI2LTUuMjZjLTIuNjEtMi42Mi0yLjYxLTYuODYsMC05LjQ4TDkuMjIsMTRoMi42OGMxLjA3LDAsMi4wNywwLjQyLDIuODMsMS4xNwlsNi44LDYuNzhjMC42OCwwLjY4LDEuNTgsMS4wMiwyLjQ3LDEuMDJzMS43OS0wLjM0LDIuNDctMS4wMmw2LjgtNi43OEMzNC4wMywxNC40MiwzNS4wMywxNCwzNi4xLDE0aDIuNjhsNS4yNiw1LjI2CUM0Ni42NSwyMS44OCw0Ni42NSwyNi4xMiw0NC4wNCwyOC43NHoiLz48L3N2Zz4=" width="38" height="38" style="display:block"/>
+        <div class="ic-lbl">PIX</div>
+      </div>
+    </div>
+    <div class="scroll-hint"><div class="arrow"></div><span>scroll</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- VISÃO GERAL -->
+  <div class="section-label-wrap" style="padding-top:16px;"><div class="section-label">Visão geral do negócio</div></div>
+  <div class="card" style="margin-bottom:0;">
+    <p style="font-size:17px;line-height:1.8;color:var(--text);max-width:780px;margin-bottom:24px;">
+      Somos uma plataforma que permite qualquer brasileiro comprar
+      <span style="color:var(--accent);font-weight:700;">Bitcoin, Ethereum, Solana e USDT</span>
+      de forma simples, rápida e segura — usando apenas o <span style="color:#32BCAD;font-weight:700;">PIX</span>.
+      O usuário paga em reais e recebe o cripto direto na carteira dele, em minutos. Sem burocracia.
+    </p>
+    <div class="pitch-grid">
+      <div class="pitch-card"><div class="ttl">⚡ Instantâneo</div><div class="dsc">PIX confirmado em segundos, cripto enviado em minutos</div></div>
+      <div class="pitch-card"><div class="ttl">🔒 Seguro</div><div class="dsc">KYC obrigatório, rastreabilidade total de cada transação</div></div>
+      <div class="pitch-card"><div class="ttl">🌐 Sem fronteiras</div><div class="dsc">O usuário envia para qualquer carteira no mundo</div></div>
+      <div class="pitch-card"><div class="ttl">📱 Acessível</div><div class="dsc">Qualquer pessoa com celular e PIX já pode usar</div></div>
+    </div>
+  </div>
+
+  <!-- FLUXO PRINCIPAL -->
+  <div class="section-label-wrap"><div class="section-label">Fluxo principal de compra</div></div>
+  <div class="card" style="margin-bottom:0;">
+    <div class="flow">
+      <div class="flow-step"><div class="flow-line"><div class="step-num bg-green border-green">01</div><div class="connector"></div></div><div><div class="flow-content border-green"><h3>Usuário faz o pedido</h3><p>Escolhe a moeda (BTC/ETH/SOL/USDT), informa o endereço da carteira e confirma o valor em R$</p><span class="tag bg-green">Frontend Next.js</span></div></div></div>
+      <div class="flow-step"><div class="flow-line"><div class="step-num bg-orange border-orange">02</div><div class="connector"></div></div><div><div class="flow-content border-orange"><h3>Sistema gera QR Code PIX dinâmico</h3><p>Ordem criada no banco com status PENDING. QR Code gerado via PSP (Woovi/Efi). Timer de 15 min para pagamento</p><span class="tag bg-orange">PSP PIX API</span></div></div></div>
+      <div class="flow-step"><div class="flow-line"><div class="step-num bg-blue border-blue">03</div><div class="connector"></div></div><div><div class="flow-content border-blue"><h3>Usuário paga via PIX</h3><p>Pagamento cai na nossa conta PJ. Webhook do PSP notifica nosso backend em 2-5 segundos</p><span class="tag bg-blue">Webhook POST /pix/callback</span></div></div></div>
+      <div class="flow-step"><div class="flow-line"><div class="step-num bg-purple border-purple">04</div><div class="connector"></div></div><div><div class="flow-content border-purple"><h3>Backend valida e calcula o cripto</h3><p>Verifica assinatura do webhook, converte R$ para cripto usando cotação atual + spread (1,5%~2,5%) + taxa de rede</p><span class="tag bg-purple">CoinGecko API · Redis</span></div></div></div>
+      <div class="flow-step"><div class="flow-line"><div class="step-num bg-orange border-orange">05</div><div class="connector"></div></div><div><div class="flow-content border-orange"><h3>Envio do cripto — da nossa wallet</h3><p>Worker assina a transação com a chave privada da hot wallet e transmite na blockchain correta</p><span class="tag bg-orange">Ethers.js / BitcoinJS / Solana Web3 / TronWeb</span></div></div></div>
+      <div class="flow-step"><div class="flow-line"><div class="step-num bg-green border-green">06</div></div><div><div class="flow-content border-green"><h3>Usuário recebe na carteira</h3><p>Cripto confirmado on-chain. Notificação push/email para o usuário. Comprovante gerado e armazenado</p><span class="tag bg-green">Block Explorer · Push Notification</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- BLOCKCHAIN -->
+  <div class="section-label-wrap"><div class="section-label">Blockchain é o futuro</div></div>
+  <div class="card" style="margin-bottom:0;border-color:rgba(247,147,26,0.15);">
+    <p style="font-size:17px;line-height:1.9;color:var(--text);max-width:800px;margin-bottom:32px;">
+      Blockchain não é tendência — é <span style="color:var(--accent);font-weight:700;">infraestrutura</span>.
+      Da mesma forma que a internet mudou como a informação circula, a blockchain está mudando como o
+      <span style="color:var(--accent2);font-weight:700;">dinheiro circula</span>.
+      Esse processo está acontecendo <span style="color:var(--accent);font-weight:700;">agora — e muito mais rápido do que o mercado esperava.</span>
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,0.06);border-radius:14px;overflow:hidden;margin-bottom:32px;">
+      <div style="background:#111;padding:24px 20px;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:6px;">500M+</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1.5px;">pessoas com cripto no mundo</div></div>
+      <div style="background:#111;padding:24px 20px;text-align:center;border-left:1px solid rgba(255,255,255,0.06);"><div style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:800;color:var(--accent2);line-height:1;margin-bottom:6px;">Top 5</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1.5px;">Brasil em adoção global de cripto</div></div>
+      <div style="background:#111;padding:24px 20px;text-align:center;border-left:1px solid rgba(255,255,255,0.06);"><div style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:800;color:var(--accent3);line-height:1;margin-bottom:6px;">150M+</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1.5px;">chaves PIX ativas no Brasil</div></div>
+      <div style="background:#111;padding:24px 20px;text-align:center;border-left:1px solid rgba(255,255,255,0.06);"><div style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:800;color:var(--accent4);line-height:1;margin-bottom:6px;">$20T</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1.5px;">volume anual em stablecoins</div></div>
+    </div>
+    <div class="fact-grid" style="margin-bottom:28px;">
+      <div class="fact-item"><div class="ftitle">ETFs de Bitcoin aprovados</div><div class="fdesc">BlackRock, Fidelity e outros gigantes institucionais entraram no mercado. O dinheiro institucional chegou — e não vai embora.</div></div>
+      <div class="fact-item" style="border-left-color:var(--accent2)"><div class="ftitle" style="color:var(--accent2)">PIX + Cripto = oportunidade única</div><div class="fdesc">O Brasil tem o sistema de pagamento instantâneo mais avançado do mundo e uma das maiores bases de usuários de cripto.</div></div>
+      <div class="fact-item" style="border-left-color:var(--accent3)"><div class="ftitle" style="color:var(--accent3)">Regulação que abre portas</div><div class="fdesc">O Banco Central regulamentou o mercado cripto em 2025. Quem opera dentro da lei antes dos concorrentes, conquista a confiança do usuário.</div></div>
+      <div class="fact-item" style="border-left-color:var(--accent4)"><div class="ftitle" style="color:var(--accent4)">Stablecoins ultrapassaram cartões</div><div class="fdesc">USDT e USDC já movimentam mais volume diário do que Visa e Mastercard combinados. O dinheiro digital é uma realidade.</div></div>
+    </div>
+    <div style="background:linear-gradient(135deg,rgba(247,147,26,0.08),rgba(247,147,26,0.02));border:1px solid rgba(247,147,26,0.22);border-radius:14px;padding:24px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-10px;left:16px;font-family:'JetBrains Mono',monospace;font-size:80px;color:rgba(247,147,26,0.08);font-weight:900;line-height:1;">"</div>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.9;color:var(--text);position:relative;z-index:1;">
+        O Brasil tem 217 milhões de pessoas, mais de 150 milhões de chaves PIX e uma das maiores taxas de adoção cripto do mundo. A demanda já existe. O que falta é uma plataforma simples, confiável e focada no usuário brasileiro.
+        <br><br><span style="color:var(--accent);font-weight:700;">É exatamente isso que estamos construindo.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- MÓDULOS -->
+  <div class="section-label-wrap"><div class="section-label">Módulos do sistema</div></div>
+  <div class="card" style="margin-bottom:0;">
+    <div class="modules">
+      <div class="module"><h3 style="color:var(--accent)">🔐 Auth & KYC</h3><p>Cadastro, CPF, selfie e validação automática. 2FA obrigatório para saques.</p></div>
+      <div class="module"><h3 style="color:var(--accent2)">💳 Pagamento PIX</h3><p>QR Code dinâmico via PSP (Woovi/Efi). Webhook em tempo real, timer de 15min.</p></div>
+      <div class="module"><h3 style="color:var(--accent3)">📊 Cotação ao vivo</h3><p>CoinGecko API com cache Redis. Atualização a cada 30s com spread aplicado.</p></div>
+      <div class="module"><h3 style="color:#32BCAD">⛓ Blockchain</h3><p>Suporte a BTC, ETH, SOL, USDT TRC-20. Envio automático via workers.</p></div>
+      <div class="module"><h3 style="color:var(--accent4)">🛡 Compliance</h3><p>Reportes COAF, DeCripto mensal à Receita, logs de auditoria completos.</p></div>
+      <div class="module"><h3 style="color:var(--accent)">📱 Painel Admin</h3><p>Dashboard de monitoramento, alertas de saldo, aprovação manual quando necessário.</p></div>
+    </div>
+  </div>
+
+  <!-- STACK -->
+  <div class="section-label-wrap"><div class="section-label">Stack técnica</div></div>
+  <div class="card" style="margin-bottom:0;">
+    <div class="stack-grid">
+      <div class="stack-card"><div class="tool">Node.js + TypeScript</div><div class="tool-desc">Backend principal — performance e tipagem forte</div></div>
+      <div class="stack-card"><div class="tool">Fastify</div><div class="tool-desc">API REST de alta performance com plugins nativos</div></div>
+      <div class="stack-card"><div class="tool">PostgreSQL + Supabase</div><div class="tool-desc">Banco relacional gerenciado com RLS e realtime</div></div>
+      <div class="stack-card"><div class="tool">Redis + BullMQ</div><div class="tool-desc">Cache de cotações e filas de processamento</div></div>
+      <div class="stack-card"><div class="tool">Next.js 14</div><div class="tool-desc">Frontend com SSR e App Router para o usuário</div></div>
+      <div class="stack-card"><div class="tool">Cloudflare</div><div class="tool-desc">CDN, DDoS protection e Workers para edge</div></div>
+      <div class="stack-card"><div class="tool">Render + GitHub CI/CD</div><div class="tool-desc">Deploy contínuo com rollback automático</div></div>
+      <div class="stack-card"><div class="tool">Woovi / Efi Bank</div><div class="tool-desc">PSP PIX com webhook em tempo real</div></div>
+    </div>
+  </div>
+
+  <!-- WALLETS -->
+  <div class="section-label-wrap"><div class="section-label">Estrutura das nossas wallets</div></div>
+  <div class="wallet-structure">
+    <p style="font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;">Distribuição recomendada do estoque de cripto:</p>
+    <div class="wallet-bars">
+      <div class="wallet-bar">
+        <div class="wallet-label" style="color:var(--accent2)">🔥 Hot Wallet</div>
+        <div class="bar-track"><div class="bar-fill" data-width="15" style="background:rgba(255,159,10,0.35);color:var(--accent2)">online 24h</div></div>
+        <div class="bar-pct c-green">15%</div>
+      </div>
+      <div class="wallet-bar">
+        <div class="wallet-label" style="color:var(--accent)">🌡 Warm Wallet</div>
+        <div class="bar-track"><div class="bar-fill" data-width="25" style="background:rgba(247,147,26,0.3);color:var(--accent)">acesso controlado</div></div>
+        <div class="bar-pct c-orange">25%</div>
+      </div>
+      <div class="wallet-bar">
+        <div class="wallet-label" style="color:var(--accent3)">🧊 Cold Wallet</div>
+        <div class="bar-track"><div class="bar-fill" data-width="60" style="background:rgba(255,179,64,0.3);color:var(--accent3)">hardware / offline</div></div>
+        <div class="bar-pct c-blue">60%</div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:14px;">⚡ Hot wallet abastece automaticamente quando saldo cai abaixo de 10% — alerta no painel admin</p>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="section-label-wrap"><div class="section-label">Roadmap</div></div>
+  <div class="roadmap" style="margin-bottom:0;">
+    <div class="phase p1"><div class="phase-num">FASE 01</div><h3>MVP</h3><div class="phase-time">~3 meses</div><ul><li>Cadastro + KYC básico (CPF + selfie)</li><li>PIX QR Code dinâmico</li><li>Compra de USDT TRC-20 e BTC</li><li>Envio direto para wallet do usuário</li><li>Painel admin com monitoramento</li><li>Alertas de saldo baixo</li></ul></div>
+    <div class="phase p2"><div class="phase-num">FASE 02</div><h3>Expansão</h3><div class="phase-time">+2 meses</div><ul><li>ETH e SOL no envio</li><li>Conta interna na plataforma</li><li>Saque com 2FA obrigatório</li><li>Histórico e comprovantes</li><li>Relatório para IR</li></ul></div>
+    <div class="phase p3"><div class="phase-num">FASE 03</div><h3>Escala</h3><div class="phase-time">+3 meses</div><ul><li>App mobile (React Native)</li><li>P2P entre usuários</li><li>Conversão entre moedas</li><li>Programa de indicação</li><li>API pública para parceiros</li></ul></div>
+  </div>
+
+  <!-- RECEITA -->
+  <div class="section-label-wrap"><div class="section-label">Como geramos receita</div></div>
+  <div class="card" style="margin-bottom:0;">
+    <p style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:24px;">Modelo de receita simples, previsível e escalável — com foco total no P2P:</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;">
+      <div class="rev-card" style="border-color:rgba(247,147,26,0.2);">
+        <div class="em"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#F7931A" stroke-width="1.5"/><text x="11" y="15" text-anchor="middle" fill="#F7931A" font-size="10" font-family="JetBrains Mono" font-weight="700">$</text></svg></div>
+        <div><div class="rtitle" style="color:var(--accent)">Spread na cotação — receita principal</div><div class="rdesc">Compramos cripto no mercado e repassamos com margem embutida no preço. O usuário não vê taxa separada — já está no câmbio apresentado.</div></div>
+        <div class="rpct" style="color:var(--accent)">1,5%~2,5%</div>
+      </div>
+      <div class="rev-card" style="border-color:rgba(255,159,10,0.2);">
+        <div class="em"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M8 14 L14 8" stroke="#FF9F0A" stroke-width="1.5" stroke-linecap="round"/><rect x="2" y="12" width="8" height="8" rx="2" stroke="#FF9F0A" stroke-width="1.5" transform="rotate(-45 6 16)"/><rect x="12" y="2" width="8" height="8" rx="2" stroke="#FF9F0A" stroke-width="1.5" transform="rotate(-45 16 6)"/></svg></div>
+        <div><div class="rtitle" style="color:var(--accent2)">Taxa de rede — receita secundária</div><div class="rdesc">Além da taxa real da blockchain, aplicamos uma margem própria de 1,5% a 2,5%. O usuário paga a rede + nossa margem embutida.</div></div>
+        <div class="rpct" style="color:var(--accent2)">+1,5%~2,5%</div>
+      </div>
+    </div>
+
+    <!-- EXEMPLO REAL -->
+    <div style="background:rgba(247,147,26,0.05);border:1px solid rgba(247,147,26,0.15);border-radius:14px;padding:22px;margin-bottom:28px;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:2px;font-weight:700;margin-bottom:16px;">● EXEMPLO REAL — UMA OPERAÇÃO P2P (R$ 1.000 via PIX)</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;">
+        <div style="padding:16px 14px;border-right:1px solid rgba(255,255,255,0.06);"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1.5px;margin-bottom:8px;">USUÁRIO ENVIA</div><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--text);">R$ 1.000</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">via PIX</div></div>
+        <div style="padding:16px 14px;border-right:1px solid rgba(255,255,255,0.06);"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);letter-spacing:1.5px;margin-bottom:8px;">SPREAD COTAÇÃO</div><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--accent);">1,5%</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">R$ 15 de margem</div></div>
+        <div style="padding:16px 14px;border-right:1px solid rgba(255,255,255,0.06);"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent2);letter-spacing:1.5px;margin-bottom:8px;">TAXA DE REDE</div><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--accent2);">1,5%</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">R$ 15 de margem</div></div>
+        <div style="padding:16px 14px;border-right:1px solid rgba(255,255,255,0.06);"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1.5px;margin-bottom:8px;">USUÁRIO RECEBE</div><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--text);">$182,30</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">USDT na carteira</div></div>
+        <div style="padding:16px 14px;background:rgba(247,147,26,0.08);"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);letter-spacing:1.5px;margin-bottom:8px;">RECEITA TOTAL</div><div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--accent);">R$ 30</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">mínimo 3% por op.</div></div>
+      </div>
+    </div>
+
+    <!-- PROJEÇÃO -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;font-weight:700;margin-bottom:14px;">● PROJEÇÃO DE RECEITA — CRESCIMENTO COM VOLUME</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,0.06);border-radius:12px;overflow:hidden;margin-bottom:10px;" class="proj-table">
+      <div style="padding:10px 14px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1.5px;">CENÁRIO</div>
+      <div style="padding:10px 14px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);border-left:1px solid rgba(255,255,255,0.06);font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:1.5px;">VOLUME/MÊS</div>
+      <div style="padding:10px 14px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);border-left:1px solid rgba(255,255,255,0.06);font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);letter-spacing:1.5px;">RECEITA BRUTA</div>
+      <div style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">Conservador</div>
+      <div style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);border-left:1px solid rgba(255,255,255,0.06);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--text);">R$ 500k</div>
+      <div style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);border-left:1px solid rgba(255,255,255,0.06);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--accent);">R$ 15.000</div>
+      <div style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">Moderado</div>
+      <div style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);border-left:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--text);">R$ 2M</div>
+      <div style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);border-left:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--accent);">R$ 60.000</div>
+      <div style="padding:12px 14px;background:rgba(247,147,26,0.04);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">Agressivo</div>
+      <div style="padding:12px 14px;border-left:1px solid rgba(255,255,255,0.06);background:rgba(247,147,26,0.04);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--text);">R$ 10M</div>
+      <div style="padding:12px 14px;border-left:1px solid rgba(255,255,255,0.06);background:rgba(247,147,26,0.06);font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--accent);">R$ 300.000</div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);opacity:0.6;">* Projeção baseada em margem mínima de 3% por operação (1,5% spread + 1,5% taxa de rede). Margem máxima pode chegar a 5%.</div>
+
+    <!-- BLOCO ASSINATURA -->
+    <div style="margin-top:32px;border-top:1px solid var(--border);padding-top:28px;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent4);letter-spacing:2px;font-weight:700;margin-bottom:16px;">● RECEITA RECORRENTE — SERVIÇO DE ASSINATURA (ARBITRAGEM)</div>
+      <p style="font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:24px;max-width:780px;">
+        Além da receita transacional do P2P, a plataforma gera <span style="color:var(--text);font-weight:600;">receita recorrente e previsível</span> através dos planos de assinatura VIP. Clientes que assinam ganham acesso à arbitragem automatizada — e cada assinatura traz múltiplas camadas de ganho para a mesa:
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px;">
+
+        <div style="background:var(--surface2);border:1px solid rgba(247,147,26,0.2);border-radius:12px;padding:20px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);letter-spacing:2px;margin-bottom:10px;font-weight:700;">MARGEM OPERACIONAL</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:6px;">≥ 0,5%</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">de tudo que o sistema de arbitragem gerar. O cliente recebe sua parte VIP — o restante fica com a mesa. <span style="color:var(--text);">Margem real pode superar 2% dependendo do volume.</span></div>
+        </div>
+
+        <div style="background:var(--surface2);border:1px solid rgba(255,159,10,0.2);border-radius:12px;padding:20px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent2),transparent);"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent2);letter-spacing:2px;margin-bottom:10px;font-weight:700;">TAXAS EMBUTIDAS</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--accent2);line-height:1;margin-bottom:6px;">Invisíveis</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">Taxas de processamento, spread interno e fee de custódia aplicados de forma transparente ao usuário — <span style="color:var(--text);">sem custo aparente, com margem real para a plataforma.</span></div>
+        </div>
+
+        <div style="background:var(--surface2);border:1px solid rgba(255,179,64,0.2);border-radius:12px;padding:20px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent3),transparent);"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent3);letter-spacing:2px;margin-bottom:10px;font-weight:700;">CONVERSÃO (FASE 2)</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:var(--accent3);line-height:1;margin-bottom:6px;">Em breve</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">Taxa sobre conversão entre moedas dentro da plataforma (ex: BTC → USDT). Nova fonte de receita sem custo operacional adicional — <span style="color:var(--text);">pura margem.</span></div>
+        </div>
+
+        <div style="background:linear-gradient(135deg,rgba(52,199,89,0.06),rgba(52,199,89,0.02));border:1px solid rgba(52,199,89,0.25);border-radius:12px;padding:20px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#34C759,transparent);"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:#34C759;letter-spacing:2px;margin-bottom:10px;font-weight:700;">SAQUE GRATUITO</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;color:#34C759;line-height:1;margin-bottom:6px;">R$ 0,00</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">Saque gratuito como diferencial de mercado — fortalece a retenção e aumenta o ticket médio. <span style="color:var(--text);">A receita vem do volume, não da penalidade.</span></div>
+        </div>
+
+      </div>
+
+      <!-- RESUMO VISUAL -->
+      <div style="background:rgba(247,147,26,0.05);border:1px solid rgba(247,147,26,0.15);border-radius:12px;padding:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent);font-weight:700;letter-spacing:1.5px;flex-shrink:0;">RECEITA POR ASSINANTE:</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(247,147,26,0.1);border:1px solid rgba(247,147,26,0.25);border-radius:6px;padding:4px 10px;color:var(--accent);">Assinatura R$49~497</span>
+          <span style="color:var(--muted);font-size:14px;">+</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(255,159,10,0.1);border:1px solid rgba(255,159,10,0.25);border-radius:6px;padding:4px 10px;color:var(--accent2);">≥ 0,5% das ops</span>
+          <span style="color:var(--muted);font-size:14px;">+</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(255,179,64,0.1);border:1px solid rgba(255,179,64,0.25);border-radius:6px;padding:4px 10px;color:var(--accent3);">Taxas embutidas</span>
+          <span style="color:var(--muted);font-size:14px;">+</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.25);border-radius:6px;padding:4px 10px;color:var(--accent4);">Conversão (fase 2)</span>
+          <span style="color:var(--muted);font-size:14px;">=</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:var(--accent);background:rgba(247,147,26,0.15);border:1px solid rgba(247,147,26,0.4);border-radius:6px;padding:4px 14px;">Alta margem recorrente</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SERVIÇO ARB VIP -->
+  <div class="section-label-wrap"><div class="section-label" style="background:rgba(255,107,0,0.1);border-color:rgba(255,107,0,0.35);color:var(--accent4);">Serviço de arbitragem — acesso VIP</div></div>
+  <div class="card" style="margin-bottom:0;border-color:rgba(255,107,0,0.2);">
+    <p style="font-size:17px;line-height:1.9;color:var(--text);max-width:800px;margin-bottom:28px;">
+      Clientes que assinam um dos nossos planos VIP ganham acesso ao
+      <span style="color:var(--accent4);font-weight:700;">sistema proprietário de arbitragem automatizada</span>.
+      O robô opera 24/7 identificando e executando diferenças de preço entre exchanges.
+      A distribuição mensal é <span style="color:var(--accent);font-weight:700;">baseada na performance histórica do sistema</span> — consistente, transparente e creditada diretamente na conta.
+    </p>
+
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;font-weight:700;margin-bottom:16px;">● PLANOS DE ACESSO</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px;" class="vip-plans">
+      <div style="background:var(--surface2);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 18px;text-align:center;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:12px;">MENSAL</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:800;color:var(--text);line-height:1;">R$49</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin:4px 0 16px;">/mês</div>
+        <div style="height:1px;background:rgba(255,255,255,0.06);margin-bottom:14px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);line-height:1.8;">Acesso ao robô<br>Dashboard em tempo real<br>Suporte padrão</div>
+      </div>
+      <div style="background:linear-gradient(135deg,rgba(247,147,26,0.08),rgba(247,147,26,0.02));border:1px solid rgba(247,147,26,0.35);border-radius:14px;padding:22px 18px;text-align:center;position:relative;">
+        <div style="position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--accent);border-radius:14px 14px 0 0;"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:2px;margin-bottom:12px;">TRIMESTRAL ★</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:800;color:var(--accent);line-height:1;">R$147</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin:4px 0 16px;">/3 meses</div>
+        <div style="height:1px;background:rgba(255,255,255,0.06);margin-bottom:14px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);line-height:1.8;">Tudo do mensal<br>Prioridade no suporte<br>Relatórios avançados</div>
+      </div>
+      <div style="background:linear-gradient(135deg,rgba(247,147,26,0.12),rgba(255,107,0,0.06));border:1px solid rgba(247,147,26,0.5);border-radius:14px;padding:22px 18px;text-align:center;position:relative;box-shadow:0 8px 28px rgba(247,147,26,0.1);">
+        <div style="position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent4));border-radius:14px 14px 0 0;"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:2px;margin-bottom:12px;">ANUAL 🏆</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:800;color:var(--accent);line-height:1;text-shadow:0 0 20px rgba(247,147,26,0.4);">R$497</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin:4px 0 16px;">/ano · R$41/mês</div>
+        <div style="height:1px;background:rgba(255,255,255,0.06);margin-bottom:14px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);line-height:1.8;">Tudo dos outros planos<br>VIP MAX — 3% ao mês<br>Acesso antecipado</div>
+      </div>
+    </div>
+
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;font-weight:700;margin-bottom:16px;">● DISTRIBUIÇÃO MENSAL POR NÍVEL VIP</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:24px;">
+      <div style="background:var(--surface2);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:16px;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:8px;">VIP 1</div><div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800;color:var(--accent);">1,5%</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:4px;">ao mês sobre o capital</div></div>
+      <div style="background:var(--surface2);border:1px solid rgba(247,147,26,0.18);border-radius:10px;padding:16px;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:8px;">VIP 2</div><div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800;color:var(--accent);">2,0%</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:4px;">ao mês sobre o capital</div></div>
+      <div style="background:var(--surface2);border:1px solid rgba(247,147,26,0.30);border-radius:10px;padding:16px;text-align:center;position:relative;overflow:hidden;"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);"></div><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);letter-spacing:2px;margin-bottom:8px;">VIP 3</div><div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800;color:var(--accent);">2,5%</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:4px;">ao mês sobre o capital</div></div>
+      <div style="background:linear-gradient(135deg,rgba(247,147,26,0.12),rgba(255,107,0,0.06));border:1px solid rgba(247,147,26,0.5);border-radius:10px;padding:16px;text-align:center;position:relative;overflow:hidden;box-shadow:0 4px 16px rgba(247,147,26,0.1);"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent4));"></div><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);letter-spacing:2px;margin-bottom:8px;">VIP MAX</div><div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800;color:var(--accent);text-shadow:0 0 16px rgba(247,147,26,0.5);">3,0%</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:4px;">ao mês sobre o capital</div></div>
+    </div>
+
+    <div class="arb-flow">
+      <div class="arb-step"><div class="ast"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="9" cy="9" r="6" stroke="#F7931A" stroke-width="1.5"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="#F7931A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="albl">DETECTA</div><div class="adesc">Monitora preços em múltiplas exchanges simultaneamente</div></div>
+      <div class="arb-step"><div class="ast"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M13 2 L7 12 L11 12 L9 20 L15 10 L11 10 Z" stroke="#FF9F0A" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg></div><div class="albl">EXECUTA</div><div class="adesc">Compra na mais barata e vende na mais cara ao mesmo tempo</div></div>
+      <div class="arb-step"><div class="ast"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="12" width="4" height="8" rx="1" fill="#FFB340" opacity="0.8"/><rect x="9" y="7" width="4" height="13" rx="1" fill="#FFB340"/><rect x="16" y="3" width="4" height="17" rx="1" fill="#FFB340" opacity="0.8"/></svg></div><div class="albl">LUCRA</div><div class="adesc">Captura o spread — distribuição mensal ao cliente VIP</div></div>
+      <div class="arb-step"><div class="ast"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="7" width="18" height="10" rx="2" stroke="#FF6B00" stroke-width="1.5"/><circle cx="11" cy="12" r="3" stroke="#FF6B00" stroke-width="1.2"/></svg></div><div class="albl">DISTRIBUI</div><div class="adesc">% mensal sobre o capital depositado, creditado na conta</div></div>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-top:20px;">
+      <p style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;line-height:1.7;">⚖️ O capital alocado é de responsabilidade do usuário. A distribuição mensal é baseada na performance histórica do sistema e no nível VIP — valores passados não garantem resultados futuros. Estruturado conforme regulação vigente.</p>
+    </div>
+  </div>
+
+  <!-- RELATÓRIO EM TEMPO REAL -->
+  <div class="section-label-wrap"><div class="section-label">Relatório em tempo real — transparência total</div></div>
+  <div class="live-dashboard" style="margin-bottom:0;">
+    <div style="display:none;"><div id="dm-hoje"></div><div id="dm-ops"></div><div id="ring-count"></div><div id="comm-val"></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(0,0,0,0.3);">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--accent);letter-spacing:2px;">RELATÓRIO DO INVESTIDOR</div>
+      <div style="display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:8px;color:#00E5A0;letter-spacing:1px;"><span style="width:5px;height:5px;background:#00E5A0;border-radius:50%;box-shadow:0 0 6px #00E5A0;animation:pulse 1.5s infinite;"></span>SISTEMA ATIVO</div>
+    </div>
+    <div style="display:grid;grid-template-columns:auto 1fr;border-bottom:1px solid rgba(255,255,255,0.05);" class="dash-client-row">
+      <div style="padding:20px 24px;border-right:1px solid rgba(255,255,255,0.05);display:flex;flex-direction:column;justify-content:center;min-width:180px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:2px;margin-bottom:6px;">CLIENTE</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:clamp(13px,2vw,18px);font-weight:900;color:#fff;margin-bottom:6px;">SATOSHI NAKAMOTO</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9px;background:rgba(247,147,26,0.12);border:1px solid rgba(247,147,26,0.3);border-radius:20px;padding:3px 10px;color:#F7931A;">VIP 1</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,0.3);">$10.000 USDT</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);">
+        <div style="padding:20px 14px;border-right:1px solid rgba(255,255,255,0.05);"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;margin-bottom:8px;">CAPITAL TOTAL</div><div style="font-family:'JetBrains Mono',monospace;font-size:clamp(13px,2vw,18px);font-weight:700;color:#F7931A;" id="cc-capital-pres">$--</div></div>
+        <div style="padding:20px 14px;border-right:1px solid rgba(255,255,255,0.05);"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;margin-bottom:8px;">PROFIT</div><div style="font-family:'JetBrains Mono',monospace;font-size:clamp(13px,2vw,18px);font-weight:700;color:#00E5A0;" id="cc-profit-pres">+$0.00</div></div>
+        <div style="padding:20px 14px;border-right:1px solid rgba(255,255,255,0.05);"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;margin-bottom:8px;">ROI</div><div style="font-family:'JetBrains Mono',monospace;font-size:clamp(13px,2vw,18px);font-weight:700;color:#00E5A0;" id="cc-roi-pres">0.00%</div></div>
+        <div style="padding:20px 14px;"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;margin-bottom:8px;">TICKS</div><div style="font-family:'JetBrains Mono',monospace;font-size:clamp(13px,2vw,18px);font-weight:700;color:#F7931A;" id="cc-ticks-pres">0</div></div>
+      </div>
+    </div>
+    <div style="padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#F7931A;font-weight:700;white-space:nowrap;">◆ META $100 USDT</div>
+      <div style="flex:1;min-width:120px;height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;">
+        <div id="cc-meta-bar-pres" style="height:100%;background:linear-gradient(90deg,#F7931A,#FFD54F);border-radius:3px;width:0%;transition:width 1.8s ease;"></div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,0.3);white-space:nowrap;">
+        <span id="cc-meta-val-pres" style="color:#F7931A;font-weight:700;">$0.00</span> / $100,00
+        <span id="cc-meta-pct-pres" style="color:#00E5A0;margin-left:6px;font-weight:700;">0%</span>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:440px;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <th style="padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-align:left;font-weight:700;">HORA</th>
+            <th style="padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-align:left;font-weight:700;">COMPRA</th>
+            <th style="padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-align:left;font-weight:700;">VENDA</th>
+            <th style="padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-align:left;font-weight:700;">SPREAD</th>
+            <th style="padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-align:right;font-weight:700;">RENDIMENTO</th>
+          </tr>
+        </thead>
+        <tbody id="pres-ops-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- REGULATÓRIO -->
+  <div class="section-label-wrap"><div class="section-label" style="background:rgba(255,77,106,0.08);border-color:rgba(255,77,106,0.3);color:#FF4D6A;">Pontos regulatórios obrigatórios</div></div>
+  <div class="card" style="border-color:rgba(255,77,106,0.15);margin-bottom:60px;">
+    <ul style="display:flex;flex-direction:column;gap:10px;padding-left:0;list-style:none;">
+      <li style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);line-height:1.7;display:flex;gap:10px;"><span style="color:#FF4D6A;flex-shrink:0;">→</span>Registrar como VASP/PSAV no Banco Central até outubro de 2026 (Resoluções BCB 519/520/521)</li>
+      <li style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);line-height:1.7;display:flex;gap:10px;"><span style="color:#FF4D6A;flex-shrink:0;">→</span>Capital mínimo: R$ 1M (intermediária) ou R$ 3M (corretora)</li>
+      <li style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);line-height:1.7;display:flex;gap:10px;"><span style="color:#FF4D6A;flex-shrink:0;">→</span>KYC obrigatório antes do primeiro saque — CPF, selfie e comprovante de residência</li>
+      <li style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);line-height:1.7;display:flex;gap:10px;"><span style="color:#FF4D6A;flex-shrink:0;">→</span>Reportar operações acima de R$ 30.000 ao COAF automaticamente</li>
+      <li style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);line-height:1.7;display:flex;gap:10px;"><span style="color:#FF4D6A;flex-shrink:0;">→</span>DeCripto mensal à Receita Federal a partir de julho de 2026</li>
+      <li style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);line-height:1.7;display:flex;gap:10px;"><span style="color:#FF4D6A;flex-shrink:0;">→</span>CNAE indicado: 6619-3/99 — Atividades auxiliares dos serviços financeiros</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+// WALLET BARS
+setTimeout(function(){
+  document.querySelectorAll('.bar-fill[data-width]').forEach(function(f,i){
+    setTimeout(function(){ f.style.width = f.dataset.width+'%'; }, 400 + i*200);
+  });
+}, 600);
+
+// EXCHANGE LOGOS
+var EX_LOGOS = {
+  bybit: 'data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%22450%22%20height%3D%22151%22%20viewBox%3D%220%200%20450%20151%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M327.47%20120.072V0H345.663V120.072H327.47Z%22%20fill%3D%22%23F7A600%22/%3E%3Cpath%20d%3D%22M49.7603%20150.99H0V34.5663H47.7614C70.9733%2034.5663%2084.4954%2047.3245%2084.4954%2067.2691C84.4954%2080.1837%2075.8078%2088.5312%2069.7956%2091.312C76.9751%2094.5771%2086.1586%20101.935%2086.1586%20117.474C86.1586%20139.215%2070.9733%20150.99%2049.7603%20150.99ZM45.9227%2054.8441H23.2118V81.6626H45.9175C55.7673%2081.6626%2061.2784%2076.2676%2061.2784%2068.2481C61.2784%2060.2443%2055.7725%2054.8441%2045.9227%2054.8441ZM47.4205%20102.102H23.217V130.722H47.4309C57.9521%20130.722%2062.9519%20124.182%2062.9519%20116.329C62.9519%20108.481%2057.9418%20102.102%2047.4309%20102.102H47.4205ZM156.956%20103.248V150.99H133.91V103.248L98.1726%2034.5663H123.388L145.598%2081.4959L167.472%2034.5663H192.683L156.956%20103.248ZM258.491%20150.99H208.731V34.5663H256.487C279.699%2034.5663%20293.226%2047.3245%20293.226%2067.2691C293.226%2080.1837%20284.539%2088.5312%20278.527%2091.312C285.706%2094.5771%20294.89%20101.935%20294.89%20117.474C294.89%20139.215%20279.704%20150.99%20258.491%20150.99ZM254.654%2054.8441H231.943V81.6626H254.654C264.503%2081.6626%20270.015%2076.2676%20270.015%2068.2481C270.015%2060.2443%20264.503%2054.8441%20254.654%2054.8441ZM256.152%20102.102H231.938V130.722H256.152C266.678%20130.722%20271.678%20124.182%20271.678%20116.329C271.678%20108.481%20266.678%20102.102%20256.152%20102.102ZM418.299%2054.8493V151H395.087V54.8441H364.034V34.5663H449.361V54.8441L418.299%2054.8493Z%22%20fill%3D%22white%22/%3E%3C/svg%3E',
+  binance: 'data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%22115%22%20height%3D%22115%22%20viewBox%3D%220%200%20115%20115%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M35.274%2048.0465L57.134%2026.2358L79.007%2048.0589L91.7278%2035.3668L57.134%200.849487L22.5532%2035.3555L35.274%2048.0465Z%22%20fill%3D%22%23F3BA2F%22/%3E%3Cpath%20d%3D%22M26.2907%2057.0075L13.5708%2044.3157L0.850205%2057.0082L13.5701%2069.6999L26.2907%2057.0075Z%22%20fill%3D%22%23F3BA2F%22/%3E%3Cpath%20d%3D%22M35.274%2065.9717L57.134%2087.7834L79.0054%2065.9604L91.7342%2078.6465L91.7278%2078.653L57.134%20113.168L22.5532%2078.6638L22.5343%2078.6465L35.274%2065.9717Z%22%20fill%3D%22%23F3BA2F%22/%3E%3Cpath%20d%3D%22M100.699%2069.7062L113.42%2057.0137L100.7%2044.3219L87.9794%2057.0144L100.699%2069.7062Z%22%20fill%3D%22%23F3BA2F%22/%3E%3Cpath%20d%3D%22M70.0372%2057.0024H70.0421L57.134%2044.1234L47.5958%2053.6421H47.5941L46.4993%2054.734L44.2389%2056.9916L44.22%2057.0088L44.2389%2057.0282L57.134%2069.8948L70.0421%2057.0153L70.0486%2057.0088L70.0372%2057.0024Z%22%20fill%3D%22%23F3BA2F%22/%3E%3C/svg%3E',
+  okx: 'data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgOTAgOTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iNiIgZmlsbD0id2hpdGUiLz48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9IiMxMTEiLz48cmVjdCB4PSI1MiIgeT0iMCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iNiIgZmlsbD0id2hpdGUiLz48cmVjdCB4PSI2MiIgeT0iMTAiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9IiMxMTEiLz48cmVjdCB4PSIyNiIgeT0iMjYiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjYiIGZpbGw9IndoaXRlIi8+PHJlY3QgeD0iMzYiIHk9IjM2IiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSIjMTExIi8+PC9zdmc+',
+  kucoin: 'data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%22145%22%20height%3D%22150%22%20viewBox%3D%220%200%20145%20150%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M45.7898%2074.7918L92.7747%20119.093L122.432%2091.1343C127.735%2086.6328%20135.848%2086.833%20140.894%2091.59C145.94%2096.347%20146.152%20103.996%20141.377%20108.995L102.24%20145.898C96.9831%20150.772%2088.5517%20150.772%2083.2946%20145.898L26.8297%2092.6525V124.3C26.8297%20131.285%2020.8237%20136.947%2013.4149%20136.947C6.00604%20136.947%200%20131.285%200%20124.3V25.2422C0%2018.2576%206.00604%2012.5955%2013.4149%2012.5955C20.8237%2012.5955%2026.8297%2018.2576%2026.8297%2025.2422V56.8899L83.2874%203.65829C88.5428%20-1.21943%2096.9775%20-1.21943%20102.233%203.65829L141.399%2040.5543C146.174%2045.5537%20145.962%2053.2023%20140.916%2057.9593C135.87%2062.7163%20127.757%2062.9165%20122.454%2058.415L92.7965%2030.4562L45.7898%2074.7918Z%22%20fill%3D%22%2323AF91%22/%3E%3C/svg%3E',
+  coinbase: 'data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%22163%22%20height%3D%22163%22%20viewBox%3D%220%200%20163%20163%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M80.8276%204.25439C122.886%204.25439%20156.981%2038.2747%20156.981%2080.2396C156.981%20122.205%20122.886%20156.225%2080.8276%20156.225C38.7697%20156.225%204.67407%20122.205%204.67407%2080.2396C4.67407%2038.2747%2038.7697%204.25439%2080.8276%204.25439Z%22%20fill%3D%22%230052FF%22/%3E%3Cpath%20d%3D%22M80.8626%20106.94C66.0614%20106.94%2054.1015%2094.9737%2054.1015%2080.2382C54.1015%2065.5026%2066.0944%2053.5362%2080.8626%2053.5362C94.111%2053.5362%20105.113%2063.1621%20107.227%2075.7878H134.187C131.907%2048.3606%20108.912%2026.8013%2080.8295%2026.8013C51.2602%2026.8013%2027.2743%2050.7341%2027.2743%2080.2382C27.2743%20109.742%2051.2602%20133.675%2080.8295%20133.675C108.912%20133.675%20131.907%20112.116%20134.187%2084.6885H107.194C105.08%2097.3142%2094.111%20106.94%2080.8626%20106.94Z%22%20fill%3D%22white%22/%3E%3C/svg%3E',
+  bitget: 'data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%22115%22%20height%3D%22115%22%20viewBox%3D%220%200%20115%20115%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M51.6965%2039.9085H74.9899L98.8191%2063.5353C100.369%2065.0721%20100.377%2067.5722%2098.835%2069.1168L68.2753%2099.7657H44.2798L51.5343%2092.7281L78.1692%2066.3173L51.8724%2039.9063%22%20fill%3D%22%2300F0FF%22/%3E%3Cpath%20d%3D%22M61.1457%2066.9855H37.8523L14.023%2043.3584C12.4729%2041.8216%2012.465%2039.3218%2014.0072%2037.7769L44.5669%207.1261H68.5623L61.3079%2014.1639L34.6729%2040.5745L60.9698%2066.9855%22%20fill%3D%22%2300F0FF%22/%3E%3C/svg%3E',
+  kraken: 'data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%22132%22%20height%3D%22103%22%20viewBox%3D%220%200%20132%20103%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M61.891%200.139157C73.3363%20-0.609657%2084.9611%201.67244%2095.2224%206.77151C110.363%2014.1527%20122.419%2027.5243%20128.123%2043.2851C130.635%2050.2384%20131.998%2057.6195%20131.998%2065.0007V92.4572C131.998%2093.5626%20132.034%2094.7393%20131.783%2095.809C131.173%2098.5903%20129.2%20101.015%20126.545%20102.192C124.715%20103.048%20122.634%20103.155%20120.696%20102.834C116.463%20102.049%20113.234%2098.1268%20113.162%2093.8835C113.126%2085.3613%20113.162%2076.8747%20113.162%2068.3169C113.234%2065.8921%20113.234%2063.3248%20111.906%2061.1853C109.789%2057.2629%20104.587%2055.3731%20100.425%2057.049C96.9087%2058.297%2094.3255%2061.8271%2094.2896%2065.5712C94.2537%2074.236%2094.2896%2082.8652%2094.2896%2091.4944C94.2896%2093.099%2094.3613%2094.7749%2093.8949%2096.3082C92.9979%2099.3391%2090.4505%20101.8%2087.4008%20102.655C83.3824%20103.761%2078.754%20102.013%2076.709%2098.3051C75.3097%2096.0586%2075.4173%2093.3843%2075.4532%2090.9239C75.4173%2082.3304%2075.4891%2073.7368%2075.4173%2065.1433C75.3456%2060.7931%2071.7218%2056.8707%2067.3446%2056.3002C64.5101%2055.8723%2061.5322%2056.7994%2059.4871%2058.7962C57.6214%2060.5434%2056.5809%2063.0395%2056.5809%2065.5712V90.603C56.545%2092.7068%2056.7962%2094.8819%2056.0069%2096.8431C54.7511%20100.409%2051.1273%20103.048%2047.2883%20102.941C43.3775%20103.155%2039.5385%20100.48%2038.2827%2096.8074C37.601%2094.9889%2037.7445%2093.0634%2037.7445%2091.1378C37.7445%2082.5087%2037.7804%2073.8795%2037.7445%2065.2146C37.7087%2060.9357%2034.3719%2057.049%2030.1382%2056.2645C26.3351%2055.4444%2022.1014%2057.3699%2020.1639%2060.7931C19.3387%2062.2194%2018.9081%2063.8596%2018.9081%2065.4999V93.5982C18.944%2096.3439%2017.6524%2099.0182%2015.5714%20100.765C12.3782%20103.547%207.24752%20103.689%203.87491%20101.158C1.43515%2099.5174%200%2096.7005%200%2093.7765V65.3929C0.0358788%2054.6599%202.76267%2043.9269%207.89334%2034.5133C12.127%2026.8112%2017.9035%2019.9292%2024.8282%2014.4379C35.4124%205.98703%2048.5082%200.959286%2061.891%200.139157Z%22%20fill%3D%22%234B4C9B%22/%3E%3C/svg%3E',
+};
+
+// PRESENTATION DASHBOARD
+(function(){
+  var INVEST=10000, PCT=0.00015, COMM_OP=INVEST*PCT;
+  var btcPrice=104064;
+  var APORTE=10000, META=100;
+  var POOL_USDT=10000;
+  var CHECKPOINT=Date.now() - Math.floor(Math.random()*86400000*2);
+  var INTERVAL=15000;
+  var TAXA=0.0000001736;
+  var countdown=15, ops=0;
+
+  var EX_LIST=[
+    {id:'bybit',name:'BYBIT'},{id:'binance',name:'BINANCE'},{id:'okx',name:'OKX'},
+    {id:'kucoin',name:'KUCOIN'},{id:'coinbase',name:'COINBASE'},
+    {id:'bitget',name:'BITGET'},{id:'kraken',name:'KRAKEN'}
+  ];
+
+  function exLogo(id){
+    var logo=EX_LOGOS[id]||'';
+    return logo?'<img src="'+logo+'" width="18" height="18" style="object-fit:contain;border-radius:3px;">':id.toUpperCase().slice(0,3);
+  }
+
+  function fmt2(n,d){ d=d||2; return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+  function calcProfit(){
+    var ticks=Math.floor((Date.now()-CHECKPOINT)/INTERVAL);
+    return POOL_USDT * TAXA * ticks;
+  }
+
+  function updateCard(){
+    var profit=calcProfit();
+    var capTotal=POOL_USDT+profit;
+    var roi=(profit/APORTE)*100;
+    var metaPct=Math.min(100,(profit/META)*100);
+    var ticks=Math.floor((Date.now()-CHECKPOINT)/INTERVAL);
+
+    var e;
+    e=document.getElementById('cc-capital-pres'); if(e) e.textContent='$'+fmt2(capTotal);
+    e=document.getElementById('cc-profit-pres'); if(e) e.textContent='+$'+profit.toLocaleString('en-US',{minimumFractionDigits:6,maximumFractionDigits:6});
+    e=document.getElementById('cc-roi-pres'); if(e) e.textContent=roi.toFixed(6)+'%';
+    e=document.getElementById('cc-ticks-pres'); if(e) e.textContent=ticks.toLocaleString('pt-BR');
+    e=document.getElementById('cc-meta-val-pres'); if(e) e.textContent='$'+fmt2(profit,2);
+    e=document.getElementById('cc-meta-pct-pres'); if(e) e.textContent=metaPct.toFixed(2)+'%';
+    e=document.getElementById('cc-meta-bar-pres'); if(e) e.style.width=metaPct.toFixed(2)+'%';
+  }
+
+  function addOp(){
+    ops++;
+    btcPrice += (Math.random()-0.5)*80;
+    var spread=(Math.random()*0.06+0.002).toFixed(4);
+    var buyIdx=Math.floor(Math.random()*EX_LIST.length);
+    var sellIdx=(buyIdx+1+Math.floor(Math.random()*(EX_LIST.length-1)))%EX_LIST.length;
+    var buyEx=EX_LIST[buyIdx]; var sellEx=EX_LIST[sellIdx];
+    var hora=new Date().toLocaleTimeString('pt-BR');
+    var tbody=document.getElementById('pres-ops-tbody');
+    if(!tbody) return;
+    var row=document.createElement('tr');
+    row.style.cssText='opacity:0;transition:opacity 0.4s;';
+    row.innerHTML=
+      '<td style="font-family:JetBrains Mono,monospace;font-size:9px;color:rgba(255,255,255,0.3);padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);">'+hora+'</td>'+
+      '<td style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);"><span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(0,229,160,0.3);background:rgba(0,229,160,0.06);">'+exLogo(buyEx.id)+'</span></td>'+
+      '<td style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);"><span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,77,106,0.3);background:rgba(255,77,106,0.06);">'+exLogo(sellEx.id)+'</span></td>'+
+      '<td style="font-family:JetBrains Mono,monospace;font-size:10px;color:#F7931A;font-weight:700;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);">'+spread+'%</td>'+
+      '<td style="font-family:JetBrains Mono,monospace;font-size:10px;color:#00E5A0;font-weight:700;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:right;">+R$ '+COMM_OP.toFixed(2).replace('.',',')+'</td>';
+    tbody.insertBefore(row,tbody.firstChild);
+    setTimeout(function(){ row.style.opacity='1'; },10);
+    while(tbody.children.length>10) tbody.removeChild(tbody.lastChild);
+    updateCard();
+  }
+
+  function seedInitial(){
+    for(var i=0;i<3;i++){
+      var buyIdx=i%EX_LIST.length;
+      var sellIdx=(i+2)%EX_LIST.length;
+      var buyEx=EX_LIST[buyIdx]; var sellEx=EX_LIST[sellIdx];
+      var spread=(Math.random()*0.06+0.002).toFixed(4);
+      var mins=(3-i)*15;
+      var ts=new Date(Date.now()-mins*60000);
+      var hora=ts.toLocaleTimeString('pt-BR');
+      var tbody=document.getElementById('pres-ops-tbody');
+      if(!tbody) return;
+      var row=document.createElement('tr');
+      row.innerHTML=
+        '<td style="font-family:JetBrains Mono,monospace;font-size:9px;color:rgba(255,255,255,0.3);padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);">'+hora+'</td>'+
+        '<td style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);"><span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(0,229,160,0.3);background:rgba(0,229,160,0.06);">'+exLogo(buyEx.id)+'</span></td>'+
+        '<td style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);"><span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,77,106,0.3);background:rgba(255,77,106,0.06);">'+exLogo(sellEx.id)+'</span></td>'+
+        '<td style="font-family:JetBrains Mono,monospace;font-size:10px;color:#F7931A;font-weight:700;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);">'+spread+'%</td>'+
+        '<td style="font-family:JetBrains Mono,monospace;font-size:10px;color:#00E5A0;font-weight:700;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:right;">+R$ '+COMM_OP.toFixed(2).replace('.',',')+'</td>';
+      tbody.appendChild(row);
+    }
+  }
+
+  function tick(){
+    countdown--;
+    if(countdown<=0){ countdown=15; addOp(); }
+  }
+
+  // WebSocket BTC price
+  try{
+    var ws=new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@ticker');
+    ws.onmessage=function(e){
+      var d=JSON.parse(e.data);
+      btcPrice=parseFloat(d.c);
+      updateCard();
+    };
+    ws.onerror=function(){ ws.close(); };
+  }catch(e){}
+
+  // Init
+  setTimeout(function(){
+    updateCard();
+    seedInitial();
+    setInterval(tick,1000);
+    setInterval(updateCard,4000);
+  },500);
+})();
+</script>
+</body>
+</html>
